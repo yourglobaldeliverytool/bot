@@ -1,0 +1,31 @@
+[build]
+builder = "DOCKERFILE"
+
+[deploy]
+startCommand = "python -m bot.signal_bot"
+restartPolicyType = "ALWAYS"
+
+[[services]]
+name = "apex-signal-bot"
+healthCheckPath = "/healthz"
+healthCheckProtocol = "HTTP"
+healthCheckInterval = 30
+healthCheckTimeout = 10
+healthCheckRetries = 3
+
+[env]
+PYTHONUNBUFFERED = "1"
+PYTHONPATH = "/app"
+
+# Required Environment Variables for LIVE_SIGNAL mode
+# TELEGRAM_BOT_TOKEN = "your_telegram_bot_token"
+# TELEGRAM_CHAT_ID = "your_telegram_chat_id"
+
+# Optional Environment Variables
+# CAPITAL = "50"  # Default capital in USD
+# RISK_PERCENT = "1.5"  # Risk per trade percentage
+# ALPACA_API_KEY = "your_alpaca_api_key"
+# ALPACA_SECRET_KEY = "your_alpaca_secret_key"
+# POLYGON_API_KEY = "your_polygon_api_key"
+# TRADINGVIEW_WEBHOOK_SECRET = "your_webhook_secret"
+# POLYGON_API_BASE = "https://api.polygon.io"  # Custom endpoint if needed

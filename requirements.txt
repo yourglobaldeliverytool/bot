@@ -1,0 +1,24 @@
+# APEX SIGNAL™ - Production Requirements
+
+# Core Dependencies
+pandas>=2.0.0
+numpy>=1.24.0
+pyyaml>=6.0
+
+# HTTP Requests
+requests>=2.31.0
+
+# Async Support
+asyncio>=3.4.3
+
+# Web Server (for health endpoint)
+aiohttp>=3.8.0
+
+# REST API
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# Optional (for additional data sources)
+# alpaca-trade-api>=3.0.0
+# ccxt>=4.0.0
